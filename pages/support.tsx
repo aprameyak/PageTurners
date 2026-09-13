@@ -13,32 +13,18 @@ export default function Support() {
       </Head>
       
       <div className={styles.container}>
-        <header className={styles.header}>
-          <nav className={styles.nav}>
-            <div className={styles.logo}>
-              <Link href="/" className={styles.logoLink}>
-                <h1>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px', verticalAlign: 'middle' }}>
-                    <path d="M4 19.5C4 18.1193 5.11929 17 6.5 17H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M6.5 2H20V22H6.5C5.11929 22 4 20.8807 4 19.5V4.5C4 3.11929 5.11929 2 6.5 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M8 7H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M8 11H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M8 15H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  PageTurners
-                </h1>
-              </Link>
-            </div>
-            <div className={styles.navLinks}>
-              <Link href="/" className={styles.navLink}>Home</Link>
-              <Link href="/support" className={`${styles.navLink} ${styles.active}`}>Support</Link>
-              <Link href="/privacy" className={styles.navLink}>Privacy</Link>
-            </div>
-          </nav>
-        </header>
+        <div className={styles.backButton}>
+          <Link href="/" className={styles.backLink}>
+            ← Back to Home
+          </Link>
+        </div>
 
         <main className={styles.main}>
           <div className={styles.content}>
+            <div className={styles.pageButtons}>
+              <Link href="/support" className={`${styles.pageButton} ${styles.active}`}>Support</Link>
+              <Link href="/privacy" className={styles.pageButton}>Privacy</Link>
+            </div>
             <h1 className={styles.title}>Support</h1>
             
             <section className={styles.contactSection}>

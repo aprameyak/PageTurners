@@ -4,6 +4,66 @@
   flex-direction: column;
 }
 
+.backButton {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+}
+
+.backLink {
+  background: #2563eb;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.backLink:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.pageButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pageButton {
+  background: #f8f9fa;
+  color: #666;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.pageButton:hover {
+  background: #e9ecef;
+  color: #2563eb;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.pageButton.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.pageButton.active:hover {
+  background: #1d4ed8;
+  color: white;
+}
+
 .main {
   flex: 1;
   background: #f8f9fa;
@@ -154,5 +214,27 @@
   
   .contactMethod {
     padding: 1rem;
+  }
+  
+  .backButton {
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  
+  .backLink {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .pageButtons {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .pageButton {
+    width: 100%;
+    max-width: 200px;
+    text-align: center;
   }
 }

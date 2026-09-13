@@ -67,11 +67,7 @@ export default function Home() {
 
           <section className={styles.cta}>
             <h2>Ready to Start Your Reading Journey?</h2>
-            <p>Download PageTurners today and join a community of passionate readers.</p>
-            <div className={styles.downloadButtons}>
-              <button className={styles.downloadBtn}>Download for iOS</button>
-              <button className={styles.downloadBtn}>Download for Android</button>
-            </div>
+            <p>Join a community of passionate readers and start tracking your reading progress today.</p>
           </section>
         </main>
 
