@@ -1,0 +1,240 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.backButton {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+}
+
+.backLink {
+  background: #2563eb;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.backLink:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.pageButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pageButton {
+  background: #f8f9fa;
+  color: #666;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.pageButton:hover {
+  background: #e9ecef;
+  color: #2563eb;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.pageButton.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.pageButton.active:hover {
+  background: #1d4ed8;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  background: #f8f9fa;
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.contactSection {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.contactSection h2 {
+  font-size: 1.75rem;
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+.contactSection p {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contactMethod {
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #2563eb;
+}
+
+.contactMethod h3 {
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.contactMethod p {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.emailLink {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  text-decoration: none;
+}
+
+.emailLink:hover {
+  background: #1d4ed8;
+  text-decoration: none;
+}
+
+.faqSection {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.faqSection h2 {
+  font-size: 1.75rem;
+  color: #2563eb;
+  margin-bottom: 1.5rem;
+}
+
+.faq {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.faq:last-child {
+  border-bottom: none;
+}
+
+.faq h3 {
+  font-size: 1.125rem;
+  color: #333;
+  margin-bottom: 0.75rem;
+}
+
+.faq p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.responseTime {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.responseTime h2 {
+  font-size: 1.75rem;
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+.responseTime p {
+  color: #666;
+  font-size: 1.125rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .content {
+    padding: 2rem 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .contactSection,
+  .faqSection,
+  .responseTime {
+    padding: 1.5rem;
+  }
+  
+  .contactMethod {
+    padding: 1rem;
+  }
+  
+  .backButton {
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  
+  .backLink {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .pageButtons {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .pageButton {
+    width: 100%;
+    max-width: 200px;
+    text-align: center;
+  }
+}
