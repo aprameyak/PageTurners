@@ -115,7 +115,6 @@ export const ANIMATION_DURATION = {
 };
 
 export const API_ENDPOINTS = {
-  // Firebase endpoints would go here
   books: '/books',
   clubs: '/clubs',
   comments: '/comments',

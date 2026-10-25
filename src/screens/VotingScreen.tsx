@@ -20,7 +20,6 @@ export default function VotingScreen(): JSX.Element {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
-  // Mock voting session - in real app, this would come from state
   const mockVoting: BookVoting = {
     id: 'voting1',
     clubId: 'club1',
@@ -85,7 +84,6 @@ export default function VotingScreen(): JSX.Element {
   const [voting, setVoting] = useState<BookVoting>(mockVoting);
 
   useEffect(() => {
-    // Check if user has already voted
     if (state.user) {
       const userVote = voting.votes.find(vote => vote.userId === state.user!.id);
       if (userVote) {
@@ -99,7 +97,6 @@ export default function VotingScreen(): JSX.Element {
 
     setIsLoading(true);
     try {
-      // Remove existing vote if any
       const existingVote = voting.votes.find(vote => vote.userId === state.user!.id);
       let updatedVotes = voting.votes;
       
@@ -107,7 +104,6 @@ export default function VotingScreen(): JSX.Element {
         updatedVotes = voting.votes.filter(vote => vote.id !== existingVote.id);
       }
 
-      // Add new vote
       const newVote: Vote = {
         id: Date.now().toString(),
         bookId,
@@ -138,7 +134,6 @@ export default function VotingScreen(): JSX.Element {
 
   const onRefresh = async (): Promise<void> => {
     setRefreshing(true);
-    // Simulate data refresh
     setTimeout(() => {
       setRefreshing(false);
     }, 1000);

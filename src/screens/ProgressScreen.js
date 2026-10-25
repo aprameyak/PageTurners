@@ -21,7 +21,6 @@ export default function ProgressScreen(): JSX.Element {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
-  // Mock current book - in real app, this would come from state
   const currentBook: Book = {
     id: '1',
     title: 'The Seven Husbands of Evelyn Hugo',
@@ -67,7 +66,6 @@ export default function ProgressScreen(): JSX.Element {
 
       dispatch({ type: 'UPDATE_READING_PROGRESS', payload: newProgress });
       
-      // Update book progress
       const updatedBook = { ...selectedBook, progress };
       dispatch({ type: 'UPDATE_BOOK', payload: updatedBook });
 
@@ -81,7 +79,6 @@ export default function ProgressScreen(): JSX.Element {
 
   const onRefresh = async (): Promise<void> => {
     setRefreshing(true);
-    // Simulate data refresh
     setTimeout(() => {
       setRefreshing(false);
     }, 1000);

@@ -196,7 +196,6 @@
   font-size: 1.125rem;
 }
 
-/* Responsive design */
 @media (max-width: 768px) {
   .content {
     padding: 2rem 1rem;

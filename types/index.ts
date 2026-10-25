@@ -1,5 +1,3 @@
-// Core types for the PageTurners app
-
 export interface Book {
   id: string;
   title: string;
@@ -83,7 +81,6 @@ export interface Meeting {
   discussionPoints?: string[];
 }
 
-// Navigation types
 export type RootTabParamList = {
   Progress: undefined;
   Discuss: { bookId?: string };
@@ -91,7 +88,6 @@ export type RootTabParamList = {
   Vote: { clubId?: string };
 };
 
-// Component prop types
 export interface BookCardProps {
   book: Book;
   onPress: (book: Book) => void;
@@ -109,14 +105,12 @@ export interface CommentProps {
   isLiked: boolean;
 }
 
-// API Response types
 export interface ApiResponse<T> {
   success: boolean;
   data?: T;
   error?: string;
 }
 
-// Form types
 export interface CreateClubForm {
   name: string;
   description: string;

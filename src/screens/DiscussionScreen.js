@@ -23,7 +23,6 @@ export default function DiscussionScreen(): JSX.Element {
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
   const scrollViewRef = useRef<ScrollView>(null);
 
-  // Mock current book - in real app, this would come from navigation params or state
   const currentBook: Book = {
     id: '1',
     title: 'The Seven Husbands of Evelyn Hugo',
@@ -32,14 +31,13 @@ export default function DiscussionScreen(): JSX.Element {
     genre: 'Fiction',
   };
 
-  // Mock comments - in real app, these would come from state
   const mockComments: Comment[] = [
     {
       id: '1',
       userId: 'user1',
       userName: 'Sarah',
       text: 'What did everyone think about Evelyn\'s first marriage? It was so heartbreaking to see her sacrifice her happiness.',
-      timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+      timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
       bookId: '1',
       chapter: 3,
       likes: ['user2', 'user3'],
@@ -49,7 +47,7 @@ export default function DiscussionScreen(): JSX.Element {
       userId: 'user2',
       userName: 'Mike',
       text: 'I found it really sad how she had to hide her true self. The author did such a great job showing the internal conflict.',
-      timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000), // 1 hour ago
+      timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000),
       bookId: '1',
       chapter: 3,
       likes: ['user1'],
@@ -59,7 +57,7 @@ export default function DiscussionScreen(): JSX.Element {
       userId: 'user3',
       userName: 'Emma',
       text: 'The writing in chapter 12 was incredible! That plot twist completely caught me off guard.',
-      timestamp: new Date(Date.now() - 45 * 60 * 1000), // 45 minutes ago
+      timestamp: new Date(Date.now() - 45 * 60 * 1000),
       bookId: '1',
       chapter: 12,
       likes: ['user1', 'user2', 'user4'],
@@ -88,7 +86,6 @@ export default function DiscussionScreen(): JSX.Element {
       dispatch({ type: 'ADD_COMMENT', payload: comment });
       setNewComment('');
       
-      // Scroll to top to show new comment
       setTimeout(() => {
         scrollViewRef.current?.scrollTo({ y: 0, animated: true });
       }, 100);
@@ -135,7 +132,6 @@ export default function DiscussionScreen(): JSX.Element {
         <Text style={styles.title}>Discussion</Text>
         <Text style={styles.subtitle}>{currentBook.title}</Text>
         
-        {/* Chapter Filter */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chapterFilter}>
           <TouchableOpacity
             style={[styles.chapterButton, selectedChapter === null && styles.chapterButtonActive]}

@@ -46,7 +46,6 @@ img {
   height: auto;
 }
 
-/* Utility classes */
 .container {
   min-height: 100vh;
   display: flex;
@@ -57,7 +56,6 @@ img {
   flex: 1;
 }
 
-/* Common header styles */
 .header {
   background: #fff;
   border-bottom: 1px solid #e5e5e5;
@@ -111,7 +109,6 @@ img {
   font-weight: 600;
 }
 
-/* Common footer styles */
 .footer {
   background: #f8f9fa;
   border-top: 1px solid #e5e5e5;
@@ -144,7 +141,6 @@ img {
   text-decoration: none;
 }
 
-/* Responsive design */
 @media (max-width: 768px) {
   .nav {
     padding: 1rem;

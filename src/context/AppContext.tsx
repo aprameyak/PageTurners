@@ -2,7 +2,6 @@ import React, { createContext, useContext, useReducer, useEffect, ReactNode } fr
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, Book, Club, Comment, ReadingProgress, BookVoting } from '../../types';
 
-// State interface
 interface AppState {
   user: User | null;
   books: Book[];
@@ -14,7 +13,6 @@ interface AppState {
   error: string | null;
 }
 
-// Action types
 type AppAction =
   | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'SET_ERROR'; payload: string | null }
@@ -32,7 +30,6 @@ type AppAction =
   | { type: 'SET_BOOK_VOTINGS'; payload: BookVoting[] }
   | { type: 'ADD_VOTE'; payload: { votingId: string; vote: any } };
 
-// Initial state
 const initialState: AppState = {
   user: null,
   books: [],
@@ -44,7 +41,6 @@ const initialState: AppState = {
   error: null,
 };
 
-// Reducer
 const appReducer = (state: AppState, action: AppAction): AppState => {
   switch (action.type) {
     case 'SET_LOADING':
@@ -106,11 +102,9 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
   }
 };
 
-// Context
 interface AppContextType {
   state: AppState;
   dispatch: React.Dispatch<AppAction>;
-  // Helper functions
   getUserProgress: (bookId: string) => ReadingProgress | undefined;
   getClubMembers: (clubId: string) => User[];
   getBookComments: (bookId: string) => Comment[];
@@ -118,7 +112,6 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-// Provider component
 interface AppProviderProps {
   children: ReactNode;
 }
@@ -126,7 +119,6 @@ interface AppProviderProps {
 export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
 
-  // Load data from AsyncStorage on app start
   useEffect(() => {
     loadStoredData();
   }, []);
@@ -167,7 +159,6 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     }
   };
 
-  // Helper functions
   const getUserProgress = (bookId: string): ReadingProgress | undefined => {
     if (!state.user) return undefined;
     return state.readingProgress.find(
@@ -178,7 +169,6 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   const getClubMembers = (clubId: string): User[] => {
     const club = state.clubs.find(c => c.id === clubId);
     if (!club) return [];
-    // In a real app, you'd fetch user details from the user IDs
     return [];
   };
 
@@ -201,7 +191,6 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   );
 };
 
-// Custom hook to use the context
 export const useApp = (): AppContextType => {
   const context = useContext(AppContext);
   if (context === undefined) {

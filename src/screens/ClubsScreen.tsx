@@ -26,7 +26,6 @@ export default function ClubsScreen(): JSX.Element {
   const [newClubDescription, setNewClubDescription] = useState<string>('');
   const [inviteCode, setInviteCode] = useState<string>('');
 
-  // Mock clubs - in real app, these would come from state
   const mockClubs: Club[] = [
     {
       id: '1',
@@ -108,7 +107,6 @@ export default function ClubsScreen(): JSX.Element {
 
     setIsLoading(true);
     try {
-      // Find club by invite code
       const club = clubs.find(c => c.inviteCode === inviteCode.trim());
       
       if (!club) {
@@ -142,7 +140,6 @@ export default function ClubsScreen(): JSX.Element {
 
   const onRefresh = async (): Promise<void> => {
     setRefreshing(true);
-    // Simulate data refresh
     setTimeout(() => {
       setRefreshing(false);
     }, 1000);
@@ -228,7 +225,6 @@ export default function ClubsScreen(): JSX.Element {
         </TouchableOpacity>
       </View>
 
-      {/* Create Club Modal */}
       <Modal
         visible={showCreateModal}
         animationType="slide"
@@ -277,7 +273,6 @@ export default function ClubsScreen(): JSX.Element {
         </View>
       </Modal>
 
-      {/* Join Club Modal */}
       <Modal
         visible={showJoinModal}
         animationType="slide"
