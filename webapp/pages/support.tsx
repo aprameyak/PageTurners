@@ -29,7 +29,7 @@ export default function Support() {
             
             <section className={styles.contactSection}>
               <h2>Get in Touch</h2>
-              <p>Need help with PageTurners? We're here to assist you!</p>
+              <p>Need help with PageTurners? We&apos;re here to assist you!</p>
               
               <div className={styles.contactInfo}>
                 <div className={styles.contactMethod}>

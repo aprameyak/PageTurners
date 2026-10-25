@@ -33,7 +33,7 @@ export default function Privacy() {
               <p>PageTurners collects the following types of information:</p>
               <ul>
                 <li><strong>Account Information:</strong> Email address, username, and profile information you provide</li>
-                <li><strong>Reading Data:</strong> Books you're reading, progress tracking, and reading goals</li>
+                <li><strong>Reading Data:</strong> Books you&apos;re reading, progress tracking, and reading goals</li>
                 <li><strong>Club Activity:</strong> Book club memberships, discussions, and voting participation</li>
                 <li><strong>Usage Data:</strong> App usage patterns and feature interactions</li>
               </ul>
@@ -91,13 +91,13 @@ export default function Privacy() {
             </section>
 
             <section className={styles.section}>
-              <h2>7. Children's Privacy</h2>
+              <h2>7. Children&apos;s Privacy</h2>
               <p>PageTurners is not intended for children under 13. We do not knowingly collect personal information from children under 13. If we become aware that we have collected such information, we will take steps to delete it.</p>
             </section>
 
             <section className={styles.section}>
               <h2>8. Changes to This Policy</h2>
-              <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.</p>
+              <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.</p>
             </section>
 
             <section className={styles.section}>
