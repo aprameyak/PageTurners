@@ -19,9 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: webapp/package-lock.json
-      - run: npm ci
+      - run: npm install
       - run: npm run build
       - if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx wrangler deploy
